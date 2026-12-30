@@ -39,9 +39,6 @@ const canManageItem = (item, user) => {
 
 router.post("/", authMiddleware, upload.single("image"), async (req, res) => {
   try {
-    console.log("Request Body:", req.body);
-    console.log("Uploaded File:", req.file);
-
     const { title, description, status, email, phone } = req.body;
 
     if (!req.file) {
