@@ -9,6 +9,7 @@ import ResetPasswordPage from "./pages/ResetPasswordPage";
 import AboutPage from "./pages/AboutPage";
 import FindPage from "./pages/FindPage";
 import EditPage from "./pages/EditPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import 'font-awesome/css/font-awesome.css';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { ToastContainer } from "react-toastify";
@@ -33,6 +34,7 @@ function App() {
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/items/:uniqueLink" element={<ItemDetailsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Router>
     </div>
