@@ -46,6 +46,12 @@ const EditPage = () => {
           return;
         }
 
+        // Without contact details, the API didn't accept the login: it has expired.
+        if (!res.data.email) {
+          setErrorMessage("Your session has expired. Please log in again to edit this item.");
+          return;
+        }
+
         setFormData({
           title: res.data.title,
           description: res.data.description,

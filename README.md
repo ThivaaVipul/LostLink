@@ -42,7 +42,7 @@ LostLink is a lost and found site for a university campus. Post what you lost or
 
 - **Posts:** a title, description, photo (up to 5 MB), Lost or Found, and how to reach you.
 - **Find:** search titles, descriptions and status, filter by date, and sort by newest.
-- **Item links:** every post has its own page, which opens without an account, so it can be sent to anyone. Call and email buttons, and sharing to WhatsApp, Facebook and X.
+- **Item links:** every post has its own page, which opens without an account, so it can be sent to anyone. The poster's phone and email show only to people who are logged in. You can also share it to WhatsApp, Facebook and X.
 - **Accounts:** sign up and log in to post or browse. Sessions last an hour.
 - **Your posts:** you can edit or delete what you posted, and an admin can delete any post. Deleting a post removes its photo too.
 

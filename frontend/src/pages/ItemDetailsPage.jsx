@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import api from "../api";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -53,6 +53,8 @@ const ItemDetailsPage = () => {
   }
 
   const { title, description, status, email, phone, imageURL, createdAt, postedBy, uid } = itemDetails;
+  // The API only sends these to people who are logged in.
+  const canContact = Boolean(email && phone);
 
   const formatDate = (date) => {
     return new Date(date).toLocaleDateString("en-US", {
@@ -195,24 +197,40 @@ const ItemDetailsPage = () => {
             <h3 className="text-xl font-bold text-gray-800 text-center mb-4">
               Contact the Owner
             </h3>
+            {!canContact && (
+              <p className="text-center text-gray-600 mb-4">
+                <Link
+                  to="/login"
+                  state={{ from: `/items/${uniqueLink}` }}
+                  className="text-blue-600 font-medium hover:underline"
+                >
+                  Log in
+                </Link>{" "}
+                to call or email them.
+              </p>
+            )}
             <div className="flex justify-center gap-6">
-              {/* Call Button */}
-              <a
-                href={`tel:${phone}`}
-                className="flex items-center justify-center w-40 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-300"
-              >
-                <FontAwesomeIcon icon={faPhoneAlt} className="mr-2" />
-                Call
-              </a>
+              {canContact && (
+                <>
+                  {/* Call Button */}
+                  <a
+                    href={`tel:${phone}`}
+                    className="flex items-center justify-center w-40 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-300"
+                  >
+                    <FontAwesomeIcon icon={faPhoneAlt} className="mr-2" />
+                    Call
+                  </a>
 
-              {/* Mail Button */}
-              <a
-                href={`mailto:${email}`}
-                className="flex items-center justify-center w-40 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-300"
-              >
-                <FontAwesomeIcon icon={faEnvelope} className="mr-2" />
-                Email
-              </a>
+                  {/* Mail Button */}
+                  <a
+                    href={`mailto:${email}`}
+                    className="flex items-center justify-center w-40 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-300"
+                  >
+                    <FontAwesomeIcon icon={faEnvelope} className="mr-2" />
+                    Email
+                  </a>
+                </>
+              )}
 
               {/* Copy Link Button */}
               <button
