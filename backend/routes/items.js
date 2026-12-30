@@ -4,6 +4,7 @@ const Item = require("../models/Item");
 const cloudinary = require("cloudinary").v2;
 const authMiddleware = require("../middleware/authMiddleware");
 const optionalAuth = require("../middleware/optionalAuth");
+const { saveItemLimits } = require("../middleware/rateLimit");
 const multer = require("multer");
 
 const storage = multer.memoryStorage();
@@ -37,7 +38,7 @@ const canManageItem = (item, user) => {
   return item.uid.toString() === user.userId || user.role === "admin";
 };
 
-router.post("/", authMiddleware, upload.single("image"), async (req, res) => {
+router.post("/", authMiddleware, saveItemLimits, upload.single("image"), async (req, res) => {
   try {
     const { title, description, status, email, phone } = req.body;
 
@@ -145,7 +146,7 @@ router.delete("/:uniqueLink", authMiddleware, async (req, res) => {
   }
 });
 
-router.put("/:uniqueLink", authMiddleware, upload.single("image"), async (req, res) => {
+router.put("/:uniqueLink", authMiddleware, saveItemLimits, upload.single("image"), async (req, res) => {
   const { uniqueLink } = req.params;
   const { title, description, status, email, phone } = req.body;
 

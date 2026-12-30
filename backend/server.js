@@ -8,6 +8,11 @@ require("dotenv").config();
 
 const app = express();
 
+// On Vercel the visitor's address comes from its proxy.
+if (process.env.VERCEL || process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
+
 const allowedOrigins = [
   'https://lostlink.vercel.app',
   'http://localhost:3000',

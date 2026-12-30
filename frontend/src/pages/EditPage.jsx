@@ -115,7 +115,10 @@ const EditPage = () => {
     } catch (err) {
       console.error("Error updating post:", err);
       toast.update(toastId, {
-        render: "Failed to update post. Please try again.",
+        render:
+          err.response?.status === 429
+            ? err.response.data.message
+            : "Failed to update post. Please try again.",
         type: "error",
         isLoading: false,
         autoClose: 3000,
