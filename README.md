@@ -1,51 +1,100 @@
-# **LostLink: University Lost & Found Platform**
+<p align="center">
+  <img src="docs/readme/banner.svg" alt="LostLink: lost and found, for a university campus. The two halves of the logo slide together" width="100%">
+</p>
 
-**LostLink** is a modern **Lost & Found platform** specifically designed for university students and staff. It allows users to quickly report lost items, find belongings, and share posts via unique links. With a sleek, user-friendly interface, **LostLink** uses **React.js** for the frontend and **Node.js** with **Express.js** for the backend, ensuring a fast and reliable user experience. **Cloudinary** is integrated for image storage and management.
+<p align="center">
+  <a href="https://lostlink.vercel.app/"><b>Open LostLink</b></a>
+  &nbsp;|&nbsp; React &nbsp;|&nbsp; Node.js and Express &nbsp;|&nbsp; MongoDB
+</p>
 
----
+LostLink is a lost and found site for a university campus. Post what you lost or found with a photo, search what others have posted, and share an item with its own link.
 
-## **Features**
+## See it work
 
-- **Create Posts**: Report lost or found items with detailed descriptions and images (stored on **Cloudinary**).
-- **Search & Filter**: Search for items by title, description, status, or keywords.
-- **Unique Shareable Links**: Each post is assigned a unique link, making it easy to share on social media or with friends.
-- **Authentication**: Secure user registration and login using **JWT (JSON Web Tokens)**.
-- **Admin Control**: Admins can moderate posts and manage inappropriate content to ensure the platform remains safe and relevant.
-- **Cloud Image Storage**: All images are uploaded to **Cloudinary**, ensuring reliable and scalable media storage.
+**Post something you found**
 
----
+<img src="docs/readme/post.gif" alt="Filling in the post form for a black umbrella, then seeing it first in the list" width="100%">
 
-## **Tech Stack**
+**Search, open an item and share its link**
 
-- **Frontend**:
+<img src="docs/readme/find.gif" alt="Searching for keys, opening the item and copying its link" width="100%">
 
-  - React.js
-  - Tailwind CSS
-  - React Router
-  - Axios for HTTP requests
+**On a phone**
 
-- **Backend**:
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/readme/phone-home.png" alt="The home page after logging in" width="230">
+      <br><b>Home</b><br>Post or find
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/readme/phone-find.png" alt="The list of items with search and a date filter" width="230">
+      <br><b>Find</b><br>Search, filter and sort
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/readme/phone-item.png" alt="An item with its photo, status and contact buttons" width="230">
+      <br><b>Item</b><br>Call, email or share
+    </td>
+  </tr>
+</table>
 
-  - Node.js
-  - Express.js
-  - MongoDB for data storage
-  - JWT (JSON Web Tokens) for secure authentication
-  - Cloudinary for handling image storage and transformations
+## Features
 
-- **Other Tools**:
-  - Mongoose
-  - dotenv for managing environment variables securely
-  - Axios for making API requests
+- **Posts:** a title, description, photo (up to 5 MB), Lost or Found, and how to reach you.
+- **Find:** search titles, descriptions and status, filter by date, and sort by newest.
+- **Item links:** every post has its own page, which opens without an account, so it can be sent to anyone. Call and email buttons, and sharing to WhatsApp, Facebook and X.
+- **Accounts:** sign up and log in to post or browse. Sessions last an hour.
+- **Your posts:** you can edit or delete what you posted, and an admin can delete any post. Deleting a post removes its photo too.
 
----
+Planned: a notification when a found item matches one you lost.
 
-## **Live Demo**
+## Tech stack
 
-Explore the live application at **[LostLink](https://lostlink.vercel.app/)**.
+| Part | Built with |
+| --- | --- |
+| Frontend | React 19, Vite, React Router 7, Tailwind CSS, Axios |
+| Backend | Node.js, Express 5, Mongoose, Multer |
+| Data | MongoDB, with photos on Cloudinary |
+| Accounts | JSON Web Tokens, passwords hashed with bcrypt |
+| Hosting | Vercel, as two projects |
 
----
+## Run it yourself
 
-### **Future Enhancements**
+You need Node.js 20 or newer, a MongoDB database and a free [Cloudinary](https://cloudinary.com) account.
 
-- **Real-Time Notifications**: Notify users instantly when their reported items match found items.
-- **Improved UI/UX**: Further enhancements to the user interface for a seamless experience.
+**1. The backend**, on port 4000. Create `backend/.env` (git-ignored):
+
+```bash
+MONGO_URI=mongodb://localhost:27017/lostlink
+JWT_SECRET=a-long-random-string
+CLOUDINARY_CLOUD_NAME=...
+CLOUDINARY_API_KEY=...
+CLOUDINARY_API_SECRET=...
+```
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+**2. The frontend**, on port 3000, in a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+It talks to `http://localhost:4000` through `VITE_API_URL` in `frontend/.env.development`. Without that variable it uses the live API.
+
+To make someone an admin, set `role` to `admin` on their user in MongoDB, then have them log in again.
+
+## Layout
+
+```text
+frontend/   React app (Vite)
+backend/    Express API, with its models, routes and login check
+```
+
+The images above are the real site, run locally with made-up posts and drawn photos.
