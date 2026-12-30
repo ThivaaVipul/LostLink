@@ -4,6 +4,8 @@ import PostPage from "./pages/PostPage";
 import ItemDetailsPage from "./pages/ItemDetailsPage";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
+import ForgotPasswordPage from "./pages/ForgotPasswordPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
 import AboutPage from "./pages/AboutPage";
 import FindPage from "./pages/FindPage";
 import EditPage from "./pages/EditPage";
@@ -27,6 +29,8 @@ function App() {
           <Route path="/edit/:uniqueLink" element={<EditPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/items/:uniqueLink" element={<ItemDetailsPage />} />
         </Routes>

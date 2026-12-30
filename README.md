@@ -43,7 +43,8 @@ LostLink is a lost and found site for a university campus. Post what you lost or
 - **Posts:** a title, description, photo (up to 5 MB), Lost or Found, and how to reach you.
 - **Find:** search titles, descriptions and status, filter by date, and sort by newest.
 - **Item links:** every post has its own page, which opens without an account, so it can be sent to anyone. The poster's phone and email show only to people who are logged in. You can also share it to WhatsApp, Facebook and X.
-- **Accounts:** sign up and log in to post or browse. Sessions last an hour.
+- **Accounts:** sign up and log in to post or browse. Sessions last an hour. A forgotten password is reset through a link sent by email.
+- **Limits:** logging in, signing up, resetting a password and posting are limited, so nobody can guess passwords or flood the site.
 - **Your posts:** you can edit or delete what you posted, and an admin can delete any post. Deleting a post removes its photo too.
 
 Planned: a notification when a found item matches one you lost.
@@ -55,7 +56,7 @@ Planned: a notification when a found item matches one you lost.
 | Frontend | React 19, Vite, React Router 7, Tailwind CSS, Axios |
 | Backend | Node.js, Express 5, Mongoose, Multer |
 | Data | MongoDB, with photos on Cloudinary |
-| Accounts | JSON Web Tokens, passwords hashed with bcrypt |
+| Accounts | JSON Web Tokens, passwords hashed with bcrypt, reset emails with Nodemailer |
 | Hosting | Vercel, as two projects |
 
 ## Run it yourself
@@ -70,7 +71,14 @@ JWT_SECRET=a-long-random-string
 CLOUDINARY_CLOUD_NAME=...
 CLOUDINARY_API_KEY=...
 CLOUDINARY_API_SECRET=...
+
+# Optional: password reset emails
+SMTP_USER=you@gmail.com
+SMTP_PASS=a-gmail-app-password
+FRONTEND_URL=http://localhost:3000
 ```
+
+Without `SMTP_USER` and `SMTP_PASS`, everything but the password reset works. They default to Gmail; for another mail service also set `SMTP_HOST`, `SMTP_PORT` and `MAIL_FROM`.
 
 ```bash
 cd backend

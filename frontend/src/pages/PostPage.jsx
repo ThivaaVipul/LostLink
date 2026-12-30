@@ -68,7 +68,10 @@ const PostPage = () => {
     } catch (err) {
       console.error("Error creating post:", err);
       toast.update(toastId, {
-        render: "Failed to create post. Please try again.",
+        render:
+          err.response?.status === 429
+            ? err.response.data.message
+            : "Failed to create post. Please try again.",
         type: "error",
         isLoading: false,
         autoClose: 3000,
