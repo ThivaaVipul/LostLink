@@ -3,6 +3,7 @@ const router = express.Router();
 const Item = require("../models/Item");
 const cloudinary = require("cloudinary").v2;
 const authMiddleware = require("../middleware/authMiddleware");
+const optionalAuth = require("../middleware/optionalAuth");
 const multer = require("multer");
 
 const storage = multer.memoryStorage();
@@ -23,6 +24,9 @@ cloudinary.config({
   api_key: process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
+
+// Contact details are only for people who are logged in, and never in the list.
+const WITHOUT_CONTACT = "-email -phone";
 
 const generateUniqueLink = (username) => {
   const timestamp = Date.now();
@@ -90,16 +94,16 @@ router.post("/", authMiddleware, upload.single("image"), async (req, res) => {
 
 router.get("/", async (req, res) => {
   try {
-    const items = await Item.find();
+    const items = await Item.find().select(WITHOUT_CONTACT);
     res.json(items);
   } catch (err) {
     res.status(500).json({ error: "Failed to fetch items" });
   }
 });
 
-router.get("/:uniqueLink", async (req, res) => {
+router.get("/:uniqueLink", optionalAuth, async (req, res) => {
   try {
-    const item = await Item.findOne({ uniqueLink: req.params.uniqueLink });
+    const item = await Item.findOne({ uniqueLink: req.params.uniqueLink }).select(req.user ? "" : WITHOUT_CONTACT);
     if (!item) {
       return res.status(404).json({ message: "Item not found" });
     }
