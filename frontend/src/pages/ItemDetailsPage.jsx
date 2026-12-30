@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import api from "../api";
 import Navbar from "../components/Navbar";
+import NotFoundPage from "./NotFoundPage";
 import Footer from "../components/Footer";
 import LoadingImage from "../components/LoadingImage";
 import { getCurrentUser } from "../auth";
@@ -28,6 +29,7 @@ const ItemDetailsPage = () => {
   const { uniqueLink } = useParams();
   const navigate = useNavigate();
   const [itemDetails, setItemDetails] = useState(null);
+  const [loadError, setLoadError] = useState(null);
   const [isLinkCopied, setIsLinkCopied] = useState(false);
   const [currentUser, setCurrentUser] = useState(null);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -45,8 +47,27 @@ const ItemDetailsPage = () => {
       })
       .catch((err) => {
         console.error("Error fetching item details:", err);
+        setLoadError(err.response?.status === 404 ? "missing" : "failed");
       });
   }, [uniqueLink]);
+
+  if (loadError === "missing") {
+    return (
+      <NotFoundPage
+        title="Item not found"
+        text="This post may have been deleted, or the link is not complete."
+      />
+    );
+  }
+
+  if (loadError) {
+    return (
+      <NotFoundPage
+        title="Something went wrong"
+        text="This item could not be loaded. Please check your connection and try again in a moment."
+      />
+    );
+  }
 
   if (!itemDetails) {
     return <Spinner />;
